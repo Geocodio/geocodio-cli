@@ -18,7 +18,7 @@ interactions:
                 - application/json
             User-Agent:
                 - geocodio-cli/dev
-        url: https://api.geocod.io/v2/geocode?api_key=REDACTED&limit=1&q=1109+N+Highland+St%2C+Arlington+VA
+        url: https://api.geocod.io/v2.2/geocode?api_key=REDACTED&limit=1&q=1109+N+Highland+St%2C+Arlington+VA
         method: GET
       response:
         proto: HTTP/2.0

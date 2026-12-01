@@ -16,7 +16,7 @@ interactions:
                 - application/json
             User-Agent:
                 - geocodio-cli/dev
-        url: https://api.geocod.io/v2/distance-jobs?api_key=REDACTED
+        url: https://api.geocod.io/v2.2/distance-jobs?api_key=REDACTED
         method: POST
       response:
         proto: HTTP/2.0
@@ -74,7 +74,7 @@ interactions:
                 - application/json
             User-Agent:
                 - geocodio-cli/dev
-        url: https://api.geocod.io/v2/distance-jobs/9c1ec8a0e450d51416635030230d50b0da8a44c6?api_key=REDACTED
+        url: https://api.geocod.io/v2.2/distance-jobs/9c1ec8a0e450d51416635030230d50b0da8a44c6?api_key=REDACTED
         method: DELETE
       response:
         proto: HTTP/2.0

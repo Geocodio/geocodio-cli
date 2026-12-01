@@ -21,7 +21,7 @@ import (
 //
 // The fixture is a real API response. To refresh it after an API change:
 //
-//	curl -s "https://api.geocod.io/v2/geocode?street=996C+East+St&street2=Unit+10&city=Walpole&state=MA&postal_code=02081&fields=census&api_key=$GEOCODIO_API_KEY" \
+//	curl -s "https://api.geocod.io/v2.2/geocode?street=996C+East+St&street2=Unit+10&city=Walpole&state=MA&postal_code=02081&fields=census&api_key=$GEOCODIO_API_KEY" \
 //	  | python3 -m json.tool > internal/api/testdata/geocode_full_response.json
 func TestGeocodeResponseRoundTripsAllAPIFields(t *testing.T) {
 	raw, err := os.ReadFile(filepath.Join("testdata", "geocode_full_response.json"))

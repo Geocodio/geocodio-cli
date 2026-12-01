@@ -25,7 +25,7 @@ type GeocodeRequest struct {
 }
 
 // GeocodeResponse represents a response from the geocode endpoint.
-// As of Geocodio API v2, the top-level "input" object has been removed;
+// As of Geocodio API v2 (including v2.2), the top-level "input" object has been removed;
 // the parsed address now lives in each result's AddressComponents.
 type GeocodeResponse struct {
 	Results []GeocodeResult `json:"results"`

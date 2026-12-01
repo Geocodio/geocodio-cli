@@ -20,7 +20,7 @@ interactions:
                 - application/json
             User-Agent:
                 - geocodio-cli/dev
-        url: https://api.geocod.io/v2/geocode?api_key=REDACTED&destinations%5B%5D=New+York&distance_mode=straightline&q=1600+Pennsylvania+Ave+NW%2C+Washington+DC
+        url: https://api.geocod.io/v2.2/geocode?api_key=REDACTED&destinations%5B%5D=New+York&distance_mode=straightline&q=1600+Pennsylvania+Ave+NW%2C+Washington+DC
         method: GET
       response:
         proto: HTTP/2.0

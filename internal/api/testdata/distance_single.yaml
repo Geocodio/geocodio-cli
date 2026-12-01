@@ -22,7 +22,7 @@ interactions:
                 - application/json
             User-Agent:
                 - geocodio-cli/dev
-        url: https://api.geocod.io/v2/distance?api_key=REDACTED&destinations%5B%5D=New+York&mode=driving&origin=Washington+DC&units=miles
+        url: https://api.geocod.io/v2.2/distance?api_key=REDACTED&destinations%5B%5D=New+York&mode=driving&origin=Washington+DC&units=miles
         method: GET
       response:
         proto: HTTP/2.0

@@ -20,7 +20,7 @@ interactions:
                 - application/json
             User-Agent:
                 - geocodio-cli/dev
-        url: https://api.geocod.io/v2/reverse?api_key=REDACTED&destinations%5B%5D=New+York&limit=1&q=38.897676%2C-77.036530
+        url: https://api.geocod.io/v2.2/reverse?api_key=REDACTED&destinations%5B%5D=New+York&limit=1&q=38.897676%2C-77.036530
         method: GET
       response:
         proto: HTTP/2.0
