@@ -2,10 +2,11 @@
 
 All notable changes to the Geocodio CLI are documented in this file.
 
-## Unreleased
+## v3.4.0 - 2026-12-01
 
 ### Changed
 
+- Updated default API version to v2.2. Requests now go to `https://api.geocod.io/v2.2/...`.
 - **`--mode` now defaults to `straightline` instead of `driving`** on `distance`, `distance-matrix`, and `distance-jobs create`. This matches the HTTP API's own default and halves the cost of a run that didn't set `--mode`: straightline is 1 credit per calculation, driving is 2. Pass `--mode driving` explicitly if you need road distance or travel time. Note that `--max-duration` and `--min-duration` only apply in `driving` mode, so those filters now need `--mode driving` alongside them.
 
 ### Added

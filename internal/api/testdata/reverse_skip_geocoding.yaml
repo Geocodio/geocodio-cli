@@ -20,7 +20,7 @@ interactions:
                 - application/json
             User-Agent:
                 - geocodio-cli/dev
-        url: https://api.geocod.io/v2/reverse?api_key=REDACTED&fields=timezone&q=38.897676%2C-77.036530&skipGeocoding=true
+        url: https://api.geocod.io/v2.2/reverse?api_key=REDACTED&fields=timezone&q=38.897676%2C-77.036530&skipGeocoding=true
         method: GET
       response:
         proto: HTTP/2.0
