@@ -77,8 +77,14 @@ func (c *Client) UploadList(ctx context.Context, req *ListUploadRequest) (*ListR
 		return nil, parseAPIError(resp)
 	}
 
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("reading response: %w", err)
+	}
+	c.noteWarnings(data)
+
 	var listResp ListResponse
-	if err := json.NewDecoder(resp.Body).Decode(&listResp); err != nil {
+	if err := json.NewDecoder(bytes.NewReader(data)).Decode(&listResp); err != nil {
 		return nil, fmt.Errorf("decoding response: %w", err)
 	}
 

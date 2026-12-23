@@ -2,6 +2,17 @@
 
 All notable changes to the Geocodio CLI are documented in this file.
 
+## Unreleased
+
+### Changed
+
+- **Exit code `3` when the account has no balance left** (free tier used up, credits used up, or usage limit reached). The error shows the API's message, a link where you can act on it, and the reset time when there is one. Every other failure still exits `1`.
+- Rate limit errors now show a short message instead of an HTML page, and validation errors show their message instead of raw JSON.
+
+### Added
+
+- **API warnings.** Warnings, such as a low balance, are printed once per run to stderr in every output mode, and `--json` output now includes them in `_warnings`.
+
 ## v3.4.0 - 2026-12-01
 
 ### Changed

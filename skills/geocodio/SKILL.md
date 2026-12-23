@@ -20,6 +20,12 @@ Always use `--json` when you need to parse or process results programmatically. 
 
 Both modes report what the request was actually billed — a `billing` object in `--json` (`lookups`, `distance_calculations`) and a `_Billed: ..._` line in `--agent`. Use it to reconcile actual spend against your estimate.
 
+## Errors, Warnings and Exit Codes
+
+- Exit code `0` is success. Exit code `3` means the account has no balance left (free tier used up, credits used up, or usage limit reached). Do not retry. Show the user the error, including its link and reset time. Every other failure exits `1`.
+- Warnings from the API go to stderr as `Warning: ...` lines in every output mode, once per run. `--json` also keeps them in `_warnings`.
+- Tell the user about a warning that starts with `free_tier_low:`, `credits_low:` or `usage_limit_low:`, because the account is close to a limit.
+
 ## Cost and Credits
 
 Every Geocodio request costs credits. Read this before running anything large — the user pays for it.
