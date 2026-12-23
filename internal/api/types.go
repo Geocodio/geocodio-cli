@@ -31,7 +31,8 @@ type GeocodeResponse struct {
 	Results []GeocodeResult `json:"results"`
 	// Billing is populated from the response headers on top-level responses;
 	// it stays nil on the nested responses inside a batch result.
-	Billing *Billing `json:"billing,omitempty"`
+	Billing  *Billing `json:"billing,omitempty"`
+	Warnings []string `json:"_warnings,omitempty"`
 }
 
 // AddressComponents represents the components of a parsed address.
@@ -65,6 +66,7 @@ type GeocodeResult struct {
 	StableAddressKey  string                `json:"stable_address_key,omitempty"`
 	Fields            *Fields               `json:"fields,omitempty"`
 	Destinations      []DistanceDestination `json:"destinations,omitempty"`
+	Warnings          []string              `json:"_warnings,omitempty"`
 }
 
 // Location represents geographic coordinates.
@@ -88,14 +90,16 @@ type BatchGeocodeRequest struct {
 
 // BatchGeocodeResponse represents a batch geocoding response.
 type BatchGeocodeResponse struct {
-	Results []BatchGeocodeResult `json:"results"`
-	Billing *Billing             `json:"billing,omitempty"`
+	Results  []BatchGeocodeResult `json:"results"`
+	Billing  *Billing             `json:"billing,omitempty"`
+	Warnings []string             `json:"_warnings,omitempty"`
 }
 
 // BatchGeocodeResult represents a single result in a batch response.
 type BatchGeocodeResult struct {
 	Query    string          `json:"query"`
 	Response GeocodeResponse `json:"response"`
+	Warnings []string        `json:"_warnings,omitempty"`
 }
 
 // ReverseGeocodeRequest represents a reverse geocode request.
@@ -118,14 +122,16 @@ type BatchReverseGeocodeRequest struct {
 
 // BatchReverseGeocodeResponse represents a batch reverse geocode response.
 type BatchReverseGeocodeResponse struct {
-	Results []BatchReverseGeocodeResult `json:"results"`
-	Billing *Billing                    `json:"billing,omitempty"`
+	Results  []BatchReverseGeocodeResult `json:"results"`
+	Billing  *Billing                    `json:"billing,omitempty"`
+	Warnings []string                    `json:"_warnings,omitempty"`
 }
 
 // BatchReverseGeocodeResult represents a single result in a batch reverse response.
 type BatchReverseGeocodeResult struct {
 	Query    string          `json:"query"`
 	Response GeocodeResponse `json:"response"`
+	Warnings []string        `json:"_warnings,omitempty"`
 }
 
 // DistanceFilters holds the optional filtering and sorting parameters accepted by
@@ -169,6 +175,7 @@ type DistanceResponse struct {
 	Mode         string                `json:"mode,omitempty"`
 	Destinations []DistanceDestination `json:"destinations,omitempty"`
 	Billing      *Billing              `json:"billing,omitempty"`
+	Warnings     []string              `json:"_warnings,omitempty"`
 }
 
 type DistanceLocation struct {
@@ -189,15 +196,17 @@ type DistanceDestination struct {
 
 // DistanceMatrixResponse represents a distance-matrix calculation response.
 type DistanceMatrixResponse struct {
-	Mode    string                 `json:"mode,omitempty"`
-	Results []DistanceMatrixResult `json:"results,omitempty"`
-	Billing *Billing               `json:"billing,omitempty"`
+	Mode     string                 `json:"mode,omitempty"`
+	Results  []DistanceMatrixResult `json:"results,omitempty"`
+	Billing  *Billing               `json:"billing,omitempty"`
+	Warnings []string               `json:"_warnings,omitempty"`
 }
 
 // DistanceMatrixResult represents a single origin's distances to all destinations.
 type DistanceMatrixResult struct {
 	Origin       *DistanceLocation     `json:"origin,omitempty"`
 	Destinations []DistanceDestination `json:"destinations,omitempty"`
+	Warnings     []string              `json:"_warnings,omitempty"`
 }
 
 // DistanceJobCreateRequest represents a request to create a distance job.
@@ -211,27 +220,30 @@ type DistanceJobCreateRequest struct {
 
 // DistanceJobResponse represents a distance job response (wrapper).
 type DistanceJobResponse struct {
-	Data *DistanceJob `json:"data,omitempty"`
+	Data     *DistanceJob `json:"data,omitempty"`
+	Warnings []string     `json:"_warnings,omitempty"`
 }
 
 // DistanceJob represents the actual distance job data.
 type DistanceJob struct {
-	Identifier     string `json:"identifier"`
-	Name           string `json:"name,omitempty"`
-	Status         string `json:"status"`
-	Progress       int    `json:"progress,omitempty"`
-	StatusMessage  string `json:"status_message,omitempty"`
-	CreatedAt      string `json:"created_at,omitempty"`
-	DownloadURL    string `json:"download_url,omitempty"`
-	OriginsCount   int    `json:"origins_count,omitempty"`
-	DestsCount     int    `json:"destinations_count,omitempty"`
-	TotalCalcs     int    `json:"total_calculations,omitempty"`
-	CalcsCompleted int    `json:"calculations_completed,omitempty"`
+	Identifier     string   `json:"identifier"`
+	Name           string   `json:"name,omitempty"`
+	Status         string   `json:"status"`
+	Progress       int      `json:"progress,omitempty"`
+	StatusMessage  string   `json:"status_message,omitempty"`
+	CreatedAt      string   `json:"created_at,omitempty"`
+	DownloadURL    string   `json:"download_url,omitempty"`
+	OriginsCount   int      `json:"origins_count,omitempty"`
+	DestsCount     int      `json:"destinations_count,omitempty"`
+	TotalCalcs     int      `json:"total_calculations,omitempty"`
+	CalcsCompleted int      `json:"calculations_completed,omitempty"`
+	Warnings       []string `json:"_warnings,omitempty"`
 }
 
 // DistanceJobListResponse represents a list of distance jobs.
 type DistanceJobListResponse struct {
-	Jobs []DistanceJob `json:"data"`
+	Jobs     []DistanceJob `json:"data"`
+	Warnings []string      `json:"_warnings,omitempty"`
 }
 
 // ListUploadRequest represents a request to upload a list/spreadsheet.
@@ -253,6 +265,7 @@ type ListResponse struct {
 	ExpiresAt     string         `json:"expires_at,omitempty"`
 	DownloadURL   string         `json:"download_url,omitempty"`
 	GeocodeFields []string       `json:"fields,omitempty"`
+	Warnings      []string       `json:"_warnings,omitempty"`
 }
 
 type ListFile struct {
@@ -281,4 +294,5 @@ type ListListResponse struct {
 	Lists      []ListResponse `json:"lists"`
 	Page       int            `json:"page,omitempty"`
 	TotalPages int            `json:"total_pages,omitempty"`
+	Warnings   []string       `json:"_warnings,omitempty"`
 }

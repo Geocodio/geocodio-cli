@@ -5,7 +5,6 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
-	"strings"
 	"testing"
 
 	"github.com/geocodio/geocodio-cli/internal/api"
@@ -57,15 +56,11 @@ func TestGeocodeResponseRoundTripsAllAPIFields(t *testing.T) {
 // collectKeyPaths records every object key path (e.g. "results[].match_type")
 // that holds a non-empty value. Empty values (null, "", 0, false, [], {}) are
 // skipped because the structs use omitempty, which legitimately omits them on
-// re-encode. Keys prefixed with "_" (e.g. _warnings) are API metadata that the
-// structs intentionally do not model.
+// re-encode.
 func collectKeyPaths(value interface{}, prefix string, out map[string]bool) {
 	switch typed := value.(type) {
 	case map[string]interface{}:
 		for key, child := range typed {
-			if strings.HasPrefix(key, "_") {
-				continue
-			}
 			path := key
 			if prefix != "" {
 				path = prefix + "." + key

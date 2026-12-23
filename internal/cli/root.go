@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"os"
 
@@ -13,6 +14,13 @@ import (
 )
 
 var Version = "dev"
+
+// clientKey stores the API client on the root command, so its warnings can be
+// printed when the run ends.
+const clientKey = "client"
+
+// exitCodeBalanceBlocked tells scripts that the account has no balance left.
+const exitCodeBalanceBlocked = 3
 
 type App struct {
 	cfg       *config.Config
@@ -27,6 +35,7 @@ func NewApp() *cli.Command {
 		Name:    "geocodio",
 		Usage:   "Geocodio API command line interface",
 		Version: Version,
+		After:   printWarnings,
 		Flags: []cli.Flag{
 			&cli.StringFlag{
 				Name:    "api-key",
@@ -87,6 +96,7 @@ func newApp(cmd *cli.Command, outputOpts ...output.Options) (*App, error) {
 	}
 
 	client := api.NewClient(cfg.BaseURL, cfg.APIKey, clientOpts...)
+	cmd.Root().Metadata[clientKey] = client
 
 	mode := output.OutputModeHuman
 	if cmd.Bool("json") {
@@ -108,6 +118,25 @@ func newApp(cmd *cli.Command, outputOpts ...output.Options) (*App, error) {
 	}, nil
 }
 
+// printWarnings writes the API's warnings to stderr. It runs after the command,
+// also when it failed, so warnings never break into a spinner or progress bar.
+func printWarnings(_ context.Context, cmd *cli.Command) error {
+	if client, ok := cmd.Metadata[clientKey].(*api.Client); ok {
+		for _, warning := range client.Warnings() {
+			fmt.Fprintf(os.Stderr, "Warning: %s\n", warning)
+		}
+	}
+	return nil
+}
+
 func Run(ctx context.Context, args []string) error {
 	return NewApp().Run(ctx, args)
+}
+
+// ExitCode is the process exit status for an error returned by Run.
+func ExitCode(err error) int {
+	if api.IsBalanceBlocked(err) {
+		return exitCodeBalanceBlocked
+	}
+	return 1
 }

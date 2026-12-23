@@ -17,6 +17,8 @@ Whether you're geocoding a single address or processing thousands in batch, this
   - [Async Distance Jobs](#async-distance-jobs)
   - [Spreadsheet Processing](#spreadsheet-processing)
 - [Output Formats](#output-formats)
+- [Exit Codes](#exit-codes)
+- [Warnings](#warnings)
 - [Global Flags](#global-flags)
 - [AI Coding Assistant Skill](#ai-coding-assistant-skill)
 - [Development](#development)
@@ -596,6 +598,39 @@ NO_COLOR=1 geocodio geocode "1600 Pennsylvania Ave NW, Washington DC"
 > [!TIP]
 > The `NO_COLOR` environment variable follows the [no-color.org](https://no-color.org) standard and works across many CLI tools.
 
+## Exit Codes
+
+| Code | Meaning |
+|------|---------|
+| `0` | Success |
+| `1` | Any other failure, such as a bad argument, a missing permission, or a rate limit |
+| `3` | The account has no balance left: the free tier is used up, the credits are used up, or your usage limit is reached |
+
+The exit code is the same in every output mode. When a run stops with code `3`, the error shows the API's message, a link where you can act on it, and, when the API sends one, the time the block resets:
+
+```
+Error: geocodio API error (403): <message from the API>
+<link>
+Resets at: <time>
+```
+
+Scripts can use the code to stop instead of retrying:
+
+```bash
+geocodio geocode --batch addresses.txt --json > results.json
+if [ $? -eq 3 ]; then
+  echo "Out of balance" >&2
+fi
+```
+
+## Warnings
+
+The API can send warnings with a response, for example when your balance is running low. The CLI prints them to stderr as `Warning: ...` lines in every output mode, so stdout stays clean for piping. They are printed when the command ends.
+
+Each warning is printed once per run. Low-balance warnings start with `free_tier_low:`, `credits_low:` or `usage_limit_low:`, and only the first one of each kind is printed.
+
+`--json` output also keeps the warnings in `_warnings`, at the same level where the API sent them. The field is left out when there are none.
+
 ## Global Flags
 
 These flags work with all commands:
@@ -795,6 +830,8 @@ for f in chunk_*; do geocodio geocode --batch "$f"; done
 ### "geocodio API error (403)" from `lists` or `distance` commands
 
 A `403` from these commands usually means the API key is fine but the permission is not enabled. Spreadsheet and distance access are per-key settings at [dash.geocod.io/apikey](https://dash.geocod.io/apikey). If `geocodio geocode "1600 Pennsylvania Ave NW, Washington DC"` succeeds with the same key, the key itself is valid.
+
+An empty balance also gives a `403` (or a `402` from `distance-jobs create`). The error message says so, and the CLI exits with code `3`. See [Exit Codes](#exit-codes).
 
 ### "invalid coordinate format"
 

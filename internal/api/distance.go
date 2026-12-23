@@ -217,7 +217,11 @@ func (c *Client) CreateDistanceJob(ctx context.Context, req *DistanceJobCreateRe
 		return nil, err
 	}
 
-	return &DistanceJobResponse{Data: &job}, nil
+	// This response is not wrapped in "data", so its warnings are top-level ones.
+	warnings := job.Warnings
+	job.Warnings = nil
+
+	return &DistanceJobResponse{Data: &job, Warnings: warnings}, nil
 }
 
 // ListDistanceJobs returns all distance jobs for the account.

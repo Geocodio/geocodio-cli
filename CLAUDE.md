@@ -81,7 +81,8 @@ The typical action flow: build an `*App` via `newApp(cmd, ...)` (resolves config
 - `api_key` is sent as a **query parameter**; default timeout is 30s.
 - Single queries use **GET**; batch queries use **POST** with a JSON body (matching the Geocodio API).
 - User-Agent is set to `geocodio-cli/<version>`.
-- Errors are mapped to typed errors in `errors.go`.
+- Errors are mapped to typed errors in `errors.go`. A balance block (matched on the error `code`) exits with code 3, every other failure with 1 (`cli.ExitCode`).
+- `_warnings` from any depth of a response are collected in `warnings.go` and printed to stderr once per run by the root command. Response structs carry them in a `Warnings` field so `--json` includes them.
 
 ### Output modes (`internal/output`)
 

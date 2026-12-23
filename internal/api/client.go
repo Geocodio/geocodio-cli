@@ -20,6 +20,7 @@ type Client struct {
 	userAgent  string
 	debug      bool
 	debugOut   io.Writer
+	warnings   []string
 }
 
 // ClientOption configures the Client.
@@ -124,9 +125,15 @@ func (c *Client) do(ctx context.Context, method, path string, query url.Values, 
 		return parseAPIError(resp)
 	}
 
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return fmt.Errorf("reading response: %w", err)
+	}
+	c.noteWarnings(data)
+
 	// Decode response
 	if result != nil {
-		if err := json.NewDecoder(resp.Body).Decode(result); err != nil {
+		if err := json.NewDecoder(bytes.NewReader(data)).Decode(result); err != nil {
 			return fmt.Errorf("decoding response: %w", err)
 		}
 		if b, ok := result.(billingSetter); ok {

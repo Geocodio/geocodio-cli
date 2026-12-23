@@ -135,8 +135,9 @@ func reverseBatch(ctx context.Context, cmd *cli.Command, app *App, filename stri
 	}
 
 	batchResp := &api.BatchGeocodeResponse{
-		Results: make([]api.BatchGeocodeResult, len(resp.Results)),
-		Billing: resp.Billing,
+		Results:  make([]api.BatchGeocodeResult, len(resp.Results)),
+		Billing:  resp.Billing,
+		Warnings: resp.Warnings,
 	}
 	for i, r := range resp.Results {
 		batchResp.Results[i] = api.BatchGeocodeResult(r)
